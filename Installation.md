@@ -14,9 +14,19 @@ You can either install Scoary 2 directly into a (virtual) Python environment or 
 1) use `scoary` like this:
 
 ```shell
-docker run --rm -v /path/to/data:/data:Z troder/scoary-2 \
+docker run --rm -v /path/to/data:/data:Z \
   -u $(id -u ${USER}):$(id -g ${USER}) \
- scoary --help
+  troder/scoary-2 \
+  scoary --help
+```
+
+**How to start an interactive shell:**
+
+```shell
+docker run -it --rm -v /path/to/data:/data:Z \
+  -u $(id -u ${USER}):$(id -g ${USER}) \
+  troder/scoary-2 \
+  /bin/bash
 ```
 
 ## Podman
@@ -30,4 +40,10 @@ Podman is a fully open, daemonless container engine with an almost identical syn
 ```shell
 podman run --rm -v /path/to/data:/data:Z troder/scoary-2 \
   scoary --help
+```
+
+**How to start an interactive shell:**
+
+```shell
+podman run -it --rm -v /home/thomas/PycharmProjects/scoary-2/data:/data:Z troder/scoary-2 /bin/bash
 ```
