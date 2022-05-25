@@ -1,8 +1,8 @@
 # Getting started
 
-Consider having a look at the [tutorial](Tutorial.md).
+Consider having a look at the [tutorial](Tutorial).
 
-This page describes how to format the input files: [Input](Input.md).
+This page describes how to format the input files: [Input](Input).
 
 **Tetracycline dataset from Scoary 1**
 

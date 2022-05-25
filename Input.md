@@ -70,7 +70,7 @@ directly be used, but the `Annotation` column is ignored. (To add this informati
 
 **gene-list:**
 
-This file format contains the gene names which may be useful in working with the data (see [Output](Output.md)).
+This file format contains the gene names which may be useful in working with the data (see [Output](Output)).
 
 | Gene   | isolate-1                     | isolate-2                     | isolate-3      |
 |--------|-------------------------------|-------------------------------|----------------|
@@ -104,7 +104,7 @@ A tab-separated file that describes orthogenes, for example:
 
 The table may contain multiple columns.
 
-Such a file can easily be generated from OrthoFinder, see [Tutorial](Tutorial.md)
+Such a file can easily be generated from OrthoFinder, see [Tutorial](Tutorial)
 
 ## isolate-info
 
