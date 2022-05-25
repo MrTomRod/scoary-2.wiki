@@ -9,18 +9,6 @@ The parameter `--trait-data-type` tells Scoary 2 how to read the traits file, fo
 - `--trait-data-type gaussian:\t`: the traits-file is of type `numeric`, it should be split
   using [GausianMixture][gaussian-mixture], and the delimiter is `\t` (OrthoFinder)
 
-Set `--trait-data-type` to `<method>:<?cutoff>:<?covariance_type>:<?alternative>:<?delimiter>`:
-
-| parameter          | possible values                     | default  |
-|--------------------|-------------------------------------|----------|
-| `method`           | 'binary', gaussian', 'kmeans'       | `binary` |
-| `delimiter`        | any single character                | `,`      |
-| `cutoff`¹          | .5 <= cutoff < 1                    | `0.85`   |
-| `covariance_type`¹ | 'tied', 'full', 'diag', 'spherical' | `tied`   |
-| `alternative`¹     | 'skip', 'kmeans'                    | `skip`   |
-
-¹:Only relevant if `method` is `gaussian`.
-
 **binary traits:**
 
 | Trait     | trait-1 | trait-2 | trait-3 |
@@ -43,6 +31,23 @@ For example, set `--trait-data-type` to `gaussian:kmeans:\t` to:
 
 1) attempt splitting each trait with [GaussianMixture][gaussian-mixture]
 2) if it fails, split the trait using [KMeans][KMeans]
+
+<details>
+  <summary>Click here to learn how `--trait-data-type` works:</summary>
+
+Set `--trait-data-type` to `<method>:<?cutoff>:<?covariance_type>:<?alternative>:<?delimiter>`:
+
+| parameter          | possible values                     | default  |
+|--------------------|-------------------------------------|----------|
+| `method`           | 'binary', gaussian', 'kmeans'       | `binary` |
+| `delimiter`        | any single character                | `,`      |
+| `cutoff`¹          | .5 <= cutoff < 1                    | `0.85`   |
+| `covariance_type`¹ | 'tied', 'full', 'diag', 'spherical' | `tied`   |
+| `alternative`¹     | 'skip', 'kmeans'                    | `skip`   |
+
+¹:Only relevant if `method` is `gaussian`.
+
+</details>
 
 ## Genes
 
