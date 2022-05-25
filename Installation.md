@@ -1,16 +1,14 @@
-# Installation
-
 You can either install Scoary 2 directly into a (virtual) Python environment or use a container.
 
-## Python
+# Python
 
 1) create a virtual Python 3.10+ environment (recommended)
-2) install from [PyPi](https://pypi.org/project/scoary-2/): `pip install scoary-2`
+2) install from [PyPi][pypi]: `pip install scoary-2`
 
-## Docker
+# Docker
 
-1) [get docker](https://docs.docker.com/get-docker/)
-1) download the [image](https://hub.docker.com/r/troder/scoary-2): `docker pull troder/scoary-2`
+1) [get docker][get-docker]
+1) download the [image][docker-image]: `docker pull troder/scoary-2`
 1) use `scoary` like this:
 
 ```shell
@@ -29,12 +27,12 @@ docker run -it --rm -v /path/to/data:/data:Z \
   /bin/bash
 ```
 
-## Podman
+# Podman
 
 Podman is a fully open, daemonless container engine with an almost identical syntax as docker.
 
 1) install podman using your linux package manager (`apt install podman` / `dnf install podman`)
-1) download the [image](https://hub.docker.com/r/troder/scoary-2): `podman pull troder/scoary-2`
+1) download the [image][docker-image]: `podman pull troder/scoary-2`
 1) use `scoary` like this:
 
 ```shell
@@ -47,3 +45,9 @@ podman run --rm -v /path/to/data:/data:Z troder/scoary-2 \
 ```shell
 podman run -it --rm -v /home/thomas/PycharmProjects/scoary-2/data:/data:Z troder/scoary-2 /bin/bash
 ```
+
+[pypi]: https://pypi.org/project/scoary-2/
+
+[get-docker]: https://docs.docker.com/get-docker
+
+[docker-image]: https://hub.docker.com/r/troder/scoary-2

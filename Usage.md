@@ -1,5 +1,9 @@
 # Getting started
 
+Consider having a look at the [tutorial](Tutorial.md).
+
+This page describes how to format the input files: [Input](Input.md).
+
 **Tetracycline dataset from Scoary 1**
 
 ```shell
