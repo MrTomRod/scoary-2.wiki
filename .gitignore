@@ -1,4 +1,1 @@
-# ignore all files
-*
-# except md files
-!*.md
+.idea
