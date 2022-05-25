@@ -24,6 +24,22 @@ scoary \
     --outdir out
 ```
 
+**OrthoFinder-style dataset + numeric traits + gene-info + trait-info + isolate-info**
+
+```shell
+ scoary \
+    --genes N0.tsv \
+    --gene-data-type 'gene-list:\t' \
+    --gene-info N0_best_names.tsv \
+    --traits traits.tsv \
+    --trait-data-type 'gaussian:\t' \
+    --trait-info trait_info.tsv \
+    --isolate-info isolate_info.tsv \
+    --n-permut 200 \
+    --n-cpus 7 \
+    --outdir out
+```
+
 # Manual
 
 More info:
