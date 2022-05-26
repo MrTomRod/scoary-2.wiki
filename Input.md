@@ -41,7 +41,11 @@ Set `--trait-data-type` to `<method>:<?cutoff>:<?covariance_type>:<?alternative>
 | `covariance_type`¹ | 'tied', 'full', 'diag', 'spherical' | `tied`   |
 | `alternative`¹     | 'skip', 'kmeans'                    | `skip`   |
 
-¹:Only relevant if `method` is `gaussian`.
+¹: Only relevant if `method` is `gaussian`. Meaning:
+
+- `cutoff`: Determines how confident the Gaussian mixture model must be to classify an isolate. Must be a number between 0.5 and 1. Default: 0.85.
+- `covariance_type`: See [GaussianMixture][gaussian-mixture] documentation.
+- `alternative`: What to do if the trait cannot be split with GaussianMixture. Possible values: `skip` or `kmeans`. Default: `skip`.
 
 </details>
 
