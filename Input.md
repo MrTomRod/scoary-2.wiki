@@ -3,11 +3,7 @@
 ## Traits
 
 Two different file formats are supported: `binary` and `numeric`.
-The parameter `--trait-data-type` tells Scoary 2 how to read the traits file, for example:
-
-- `--trait-data-type binary:,`: the traits-file is of type `binary` and the delimiter is `,` (Roary)
-- `--trait-data-type gaussian:\t`: the traits-file is of type `numeric`, it should be split
-  using [GausianMixture][gaussian-mixture], and the delimiter is `\t` (OrthoFinder)
+The parameter `--trait-data-type` tells Scoary 2 how to read the traits file.
 
 **binary traits:**
 
