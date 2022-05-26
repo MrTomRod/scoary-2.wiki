@@ -35,11 +35,11 @@ Set `--trait-data-type` to `<method>:<?cutoff>:<?covariance_type>:<?alternative>
 
 | parameter          | possible values                     | default  |
 |--------------------|-------------------------------------|----------|
-| `method`           | 'binary', gaussian', 'kmeans'       | `binary` |
+| `method`           | `binary`, `gaussian`, `kmeans`       | `binary` |
 | `delimiter`        | any single character                | `,`      |
 | `cutoff`¹          | .5 <= cutoff < 1                    | `0.85`   |
-| `covariance_type`¹ | 'tied', 'full', 'diag', 'spherical' | `tied`   |
-| `alternative`¹     | 'skip', 'kmeans'                    | `skip`   |
+| `covariance_type`¹ | `tied`, `full`, `diag`, `spherical` | `tied`   |
+| `alternative`¹     | `skip`, `kmeans`                    | `skip`   |
 
 ¹: Only relevant if `method` is `gaussian`. Meaning:
 
