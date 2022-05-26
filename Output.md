@@ -1,6 +1,6 @@
 # Example output
 
-1) Dataset from Scoary 1
+**a) Simple dataset from Scoary 1**
 
 <details>
   <summary>How Scoary was run</summary>
@@ -17,7 +17,7 @@ scoary \
 
 See output [here][example-output-small].
 
-2) OrthoFinder-based data
+**b) Large OrthoFinder-based dataset**
 
 <details>
   <summary>How Scoary was run</summary>
