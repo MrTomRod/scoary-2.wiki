@@ -72,6 +72,14 @@ FLAGS
         Type: str
         Default: 'bonferroni:0.999'
         "method:cutoff" for filtering genes after Fisher's test, where cutoff is a number and method is one of [bonferroni, sidak, holm-sidak, holm, simes-hochberg, hommel, fdr_bh, fdr_by,  fdr_tsbh, fdr_tsbky]
+    --worst_cutoff=WORST_CUTOFF
+        Type: Optional[float]
+        Default: None
+        Drop traits if no gene with "worst" pvalue lower than threshold. Recommended if dataset contains multiple species
+    --max_genes=MAX_GENES
+        Type: Optional[int]
+        Default: None
+        Keep only n highest-scoring genes in Fisher's test. Recommended if dataset is big and contains multiple species
     --gene_info=GENE_INFO
         Type: Optional[str]
         Default: None
@@ -107,6 +115,11 @@ FLAGS
     --n_cpus=N_CPUS
         Type: int
         Default: 1
+        Number of CPUs that should be used. There is overhead in multiprocessing, so if the dataset is small, use n_cpus=1
+    --n_cpus_binarization=N_CPUS_BINARIZATION
+        Type: Optional[int]
+        Default: None
+        Number of CPUs that should be used for binarization. Default: one tenth of n_cpus
     --trait_data_type=TRAIT_DATA_TYPE
         Type: str
         Default: 'binary:,'
@@ -120,7 +133,7 @@ FLAGS
         Default: None
         Set a fixed seed for the random number generator
     --limit_traits=LIMIT_TRAITS
-        Type: Optional[int, int]
+        Type: Optional[(<class ...
         Default: None
         Limit the analysis to traits n to m. Useful for debugging. Example: "(0, 10)"
 ```
