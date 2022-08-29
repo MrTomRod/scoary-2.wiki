@@ -47,7 +47,5 @@ podman run -it --rm -v /home/thomas/PycharmProjects/scoary-2/data:/data:Z troder
 ```
 
 [pypi]: https://pypi.org/project/scoary-2/
-
 [get-docker]: https://docs.docker.com/get-docker
-
 [docker-image]: https://hub.docker.com/r/troder/scoary-2

@@ -12,5 +12,4 @@ association per trait. The results can be explored interactively with a simple, 
 
 
 [orthofinder]: https://github.com/davidemms/OrthoFinder/
-
 [roary]: https://sanger-pathogens.github.io/Roary/

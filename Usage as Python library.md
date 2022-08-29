@@ -101,7 +101,5 @@ print(f'{max_contr=}\n{max_suppo=}\n{max_oppos=}\n{best=}\n{worst=}')
 ```
 
 [read-1995]: https://doi.org/10.1006/jtbi.1995.0047
-
 [maddison-2000]: https://doi.org/10.1006/jtbi.1999.1050
-
 [brynildsrud-2016]: https://doi.org/10.1186/s13059-016-1108-8

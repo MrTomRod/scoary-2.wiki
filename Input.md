@@ -120,7 +120,5 @@ The table may contain multiple columns.
 
 
 [alex]: https://static.independent.co.uk/s3fs-public/thumbnails/image/2018/05/29/11/alex-jones.jpg
-
 [gaussian-mixture]: https://scikit-learn.org/stable/modules/generated/sklearn.mixture.GaussianMixture.html
-
 [KMeans]: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html

@@ -1,0 +1,93 @@
+# Fisher's test
+
+Fisher's test determines if there are nonrandom associations between two categorical variables.
+
+Scoary 2 uses Fisher's test to remove uncorrelated genes from the analysis.
+This avoids having to run the computationally intensive post-hoc test for all genes.
+
+**Interpretation**
+
+Importantly, one of its assumptions are violated in mGWAS: _Each isolate does not have a random and
+independently distributed probability of exhibiting each state._ (Why? See
+[Brynildsrud, 2016, Figure 2](brynildsrud-2016-fig2).) For this reason, the resulting _p_-value
+is not conservative enough and cannot be interpreted straightforwardly.
+
+**Further reading**
+
+See [Wikipedia](fisher), [fast-fisher Python library](fast-fisher)
+
+# Best / worst pairwise comparisons
+
+In contrast to Fisher's test, the pairwise comparisons test takes population structure into account:
+Instead of considering each isolate as an indepentent sample, this test focuses on evolutionary
+transitions ([Brynildsrud, 2016](brynildsrud-2016)).
+
+**Calculation**
+
+There are many ways of "picking" nodes in the tree as evolutionary transitions. There are two extreme solutions:
+the "best", most _optimistic_ and the "worst", most _pessimistic_ picking.
+
+Let $c$ be the maximal number of non-intersecting contrasting pairs (see [Brynildsrud, 2016](brynildsrud-2016)).
+
+- A "best" picking is one with $c$ contrasting pairs where as many as possible ( $b$ ) _support_ the hypothesis.
+- A "worst" picking is one with $c$ contrasting pairs where as many as possible ( $w$ ) _contradict_ the hypothesis.
+
+The null hypothesis ( $H_{0}$ ) is that the number of $b$ (or $w$ , respectively) does not differ significantly from $c/2$.
+
+The _p_-values are calculated using the [binomial test](binomial-test):
+
+- "best" _p_-value: binom_test( $b$ , n= $c$ )
+- "worst" _p_-value: binom_test( $w$ , n= $c$ )
+
+**Interpretation**
+
+It is not clear how to interpret these _p_-values or the range between them ([Brynildsrud, 2016](brynildsrud-2016)). 
+To get a more readily interpretable _p_-value, read the section on the permutation test below.
+
+Scoary 2's parameter `worst_cutoff` allows one to drop traits where no gene has a "worst" _p_-value lower than a
+certain threshold.
+
+**Downsides**
+
+The pairwise comparisons test is arguably too conservative because it only takes into account a fraction of the 
+available data. ([Maddison, 2014](maddison-2014), [Felsenstein, 1985](felsenstein-1985), [Grafen, 1996](grafen-1996))
+
+**Further reading**
+
+See [Read & Nee, 1995](read-1995), [Maddison, 2000](maddison-2000), [Brynildsrud, 2016](brynildsrud-2016)
+
+# Post-hoc permutation test
+
+The goal here is to calculate a _p_-value based on pairwise comparisons that is more readily interpretable than the 
+"best" / "worst" _p_-values described above.
+
+The idea is to make $N$ random permutations of the phenotype data and calculating the values $c$ and $b$ for each 
+permutation. This yields a bootstrapped empirical distribution of $b/c$ under the null hypothesis, since any association 
+between the genotype and phenotype is broken by the random sampling.
+
+If $r$ is the number of permuted $b/c$ higher or equal to the observed $b/c$ , 
+then the empirical _p_-value is $(r+1)/(N+1)$.
+
+**Downsides**
+
+- Permutation tests are computationally intensive
+- The criticism of pairwise comparisons mentioned [above](#best--worst-pairwise-comparisons) also applies 
+(too conservative).
+
+# Product of Fisher's q-value and post-hoc test (`fq*ep`)
+
+This is **not a _p_-value** and cannot be interpreted as such.
+It is merely used as an empirically-derived score in Scoary 2 to sort the genes by how promising they are.
+
+
+[fisher]: (https://en.wikipedia.org/wiki/Fisher%27s_exact_test)
+[fast-fisher]: (https://github.com/MrTomRod/fast-fisher)
+[odds-ratio]: (https://en.wikipedia.org/wiki/Odds_ratio)
+[read-1995]: https://doi.org/10.1006/jtbi.1995.0047
+[maddison-2000]: https://doi.org/10.1006/jtbi.1999.1050
+[maddison-2014]: https://doi.org/10.1093/sysbio/syu070
+[brynildsrud-2016]: https://doi.org/10.1186/s13059-016-1108-8
+[brynildsrud-2016-fig2]: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1108-8/figures/2
+[felsenstein-1985]: https://doi.org/10.1086/284325
+[grafen-1996]: https://doi.org/10.1006/jtbi.1996.0219
+[binomial-test]: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom_test.html
