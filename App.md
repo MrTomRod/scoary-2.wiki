@@ -152,7 +152,7 @@ The file `app/config.json` modifies the behavior of `trait.html`.
 
 [example-output-small]: https://gfv-oberburg.ch/FILES/SCOARY2_TETR/overview.html
 [example-output-large-trait]: https://gfv-oberburg.ch/FILES/SCOARY2.2/trait.html?trait=lc:Compound_8812
-[fisher]: (https://en.wikipedia.org/wiki/Fisher%27s_exact_test)
+[fisher]: https://en.wikipedia.org/wiki/Fisher%27s_exact_test
 [ncbi-pgap]: https://github.com/ncbi/pgap/wiki/
 [phylocanvas]: https://www.phylocanvas.gl/docs/
 [phylocanvas-shapes]: https://www.phylocanvas.gl/docs/constants.html#shapes

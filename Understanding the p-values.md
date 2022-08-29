@@ -80,9 +80,9 @@ This is **not a _p_-value** and cannot be interpreted as such.
 It is merely used as an empirically-derived score in Scoary 2 to sort the genes by how promising they are.
 
 
-[fisher]: (https://en.wikipedia.org/wiki/Fisher%27s_exact_test)
-[fast-fisher]: (https://github.com/MrTomRod/fast-fisher)
-[odds-ratio]: (https://en.wikipedia.org/wiki/Odds_ratio)
+[fisher]: https://en.wikipedia.org/wiki/Fisher%27s_exact_test
+[fast-fisher]: https://github.com/MrTomRod/fast-fisher
+[odds-ratio]: https://en.wikipedia.org/wiki/Odds_ratio
 [read-1995]: https://doi.org/10.1006/jtbi.1995.0047
 [maddison-2000]: https://doi.org/10.1006/jtbi.1999.1050
 [maddison-2014]: https://doi.org/10.1093/sysbio/syu070
