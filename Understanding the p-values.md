@@ -1,10 +1,3 @@
-<style>
-    .math {
-        font-family: MathJax, SFMono-Regular, monospace;
-    }
-</style>
-
-
 # Fisher's test
 
 Fisher's test determines if there are nonrandom associations between two categorical variables.
@@ -43,8 +36,8 @@ The null hypothesis ( $H_{0}$ ) is that the number of $b$ (or $w$ , respectively
 
 The _p_-values are calculated using the [binomial test][binomial-test]:
 
-- "best" _p_-value: <span class="math">binom_test( $b$ , n= $c$ )</span>
-- "worst" _p_-value: <span class="math">binom_test( $w$ , n= $c$ )</span>
+- "best" _p_-value: $binom\\_test(b,\\ n=c)$
+- "worst" _p_-value: $binom\\_test(w,\\ n=c)$
 
 **Interpretation**
 
