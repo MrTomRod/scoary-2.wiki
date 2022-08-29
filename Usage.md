@@ -79,7 +79,7 @@ FLAGS
     --max_genes=MAX_GENES
         Type: Optional[int]
         Default: None
-        Keep only n highest-scoring genes in Fisher's test. Recommended if dataset is big and contains multiple species
+        Keep only n highest-scoring genes in Fisher's test. Recommended if dataset is big and contains multiple species; avoids waisting computational resources on traits that simply correlate with phylogeny
     --gene_info=GENE_INFO
         Type: Optional[str]
         Default: None
