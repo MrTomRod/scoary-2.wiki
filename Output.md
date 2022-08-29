@@ -59,7 +59,7 @@ Table that contains one row per trait analyzed, summarizing the result. Rows:
 
 The "best" gene is defined as the gene with the lowest `best_fq*ep` score.
 
-**See also:** [Understanding the _p_-values](Understanding%20the%20p-values.md)
+**See also:** [Understanding the _p_-values](Understanding%20the%20p-values)
 
 ## `overview_plot.svg`
 
@@ -125,9 +125,9 @@ Metadata about each isolate (optional)
 
 Contains configuration, HTML and CSS for `overview.html` and `trait.html`
 
-By modifying [link-config](App.md#configjson), the behaviour of `trait.html` can be changed.
+By modifying [link-config](App#configjson), the behaviour of `trait.html` can be changed.
 
-See section [How to use the app](App.md)
+See section [How to use the app](App)
 
 ## `logs` (folder)
 

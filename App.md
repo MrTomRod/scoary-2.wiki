@@ -35,7 +35,7 @@ Navigate to `overview.html` in your browser or open our [example output][example
 - Right: names of the traits
 - Very right: Pop-up that shows up when hovering over the traits in the dendrogram
 
-**See also:** [Understanding the _p_-values](Understanding%20the%20p-values.md)
+**See also:** [Understanding the _p_-values](Understanding%20the%20p-values)
 
 **Usage:**
 
