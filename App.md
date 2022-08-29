@@ -19,7 +19,7 @@ This will start a web server to host your entire directory listing at http://loc
 
 ## overview.html
 
-Navigate to `overview.html` in your browser or open our [example output]([example-output-small]).
+Navigate to `overview.html` in your browser or open our [example output][example-output-small].
 
 ![overview.html](media/overview.png)
 
@@ -29,7 +29,7 @@ Navigate to `overview.html` in your browser or open our [example output]([exampl
 - Middle: negative logarithms of the _p_-values calculated by Scoary 2
   - _p_-values range from high (left) to low (right)
   - meaning of the symbols:
-    - `f`: the _p_-value from [Fisher’s test](fisher)
+    - `f`: the _p_-value from [Fisher’s test][fisher]
     - `e`: the _p_-value from the post-hoc test
     - `*`: the product of the two values
 - Right: names of the traits
@@ -46,7 +46,7 @@ Navigate to `overview.html` in your browser or open our [example output]([exampl
 ## trait.html
 
 Navigate to `trait.html?trait=<name-of-some-trait>` in your browser or open
-our [example output]([example-output-large-trait]).
+our [example output][example-output-large-trait].
 
 ![trait.html](media/trait.png)
 
@@ -88,13 +88,13 @@ The file `app/config.json` modifies the behavior of `trait.html`.
 (Self-explanatory parameters were omitted.)
 
 - `table-config`: Configuration for the Genes table (**D**)
-  - `sanitize-genes`: [PGAP](ncbi-pgap) formats some gene identifiers with stupid prefixes (e.g. `gnl|extdb|GENE_000000`);
+  - `sanitize-genes`: [PGAP][ncbi-pgap] formats some gene identifiers with stupid prefixes (e.g. `gnl|extdb|GENE_000000`);
     if set to `true`, these are removed
   - `default-hidden-cols`: column names from `results.tsv` which are hidden by default
   - `float-cols`: column names from `results.tsv` which are floats, not strings
-- `tree-config`: Configuration for the phylogenetic tree (visualized using [phylocanvas.gl](phylocanvas))
+- `tree-config`: Configuration for the phylogenetic tree (visualized using [phylocanvas.gl][phylocanvas])
   - `type`: options: `Diagonal`, `Hierarchical`, `Radial`, `Rectangular`
-  - `leaf-nodes`: options for `shape` property: click [here](phylocanvas-shapes)
+  - `leaf-nodes`: options for `shape` property: click [here][phylocanvas-shapes]
 - `link-config`: Configure the app to link with external pages
   - `single-gene`: template string
     - used in coverage matrix (**E**)
@@ -151,7 +151,6 @@ The file `app/config.json` modifies the behavior of `trait.html`.
 
 
 [example-output-small]: https://gfv-oberburg.ch/FILES/SCOARY2_TETR/overview.html
-[example-output-large]: https://gfv-oberburg.ch/FILES/SCOARY2.2/overview.html
 [example-output-large-trait]: https://gfv-oberburg.ch/FILES/SCOARY2.2/trait.html?trait=lc:Compound_8812
 [fisher]: (https://en.wikipedia.org/wiki/Fisher%27s_exact_test)
 [ncbi-pgap]: https://github.com/ncbi/pgap/wiki/

@@ -9,39 +9,39 @@ This avoids having to run the computationally intensive post-hoc test for all ge
 
 Importantly, one of its assumptions are violated in mGWAS: _Each isolate does not have a random and
 independently distributed probability of exhibiting each state._ (Why? See
-[Brynildsrud, 2016, Figure 2](brynildsrud-2016-fig2).) For this reason, the resulting _p_-value
+[Brynildsrud, 2016, Figure 2][brynildsrud-2016-fig2].) For this reason, the resulting _p_-value
 is not conservative enough and cannot be interpreted straightforwardly.
 
 **Further reading**
 
-See [Wikipedia](fisher), [fast-fisher Python library](fast-fisher)
+See [Wikipedia][fisher], [fast-fisher Python library][fast-fisher]
 
 # Best / worst pairwise comparisons
 
 In contrast to Fisher's test, the pairwise comparisons test takes population structure into account:
 Instead of considering each isolate as an indepentent sample, this test focuses on evolutionary
-transitions ([Brynildsrud, 2016](brynildsrud-2016)).
+transitions ([Brynildsrud, 2016][brynildsrud-2016]).
 
 **Calculation**
 
 There are many ways of "picking" nodes in the tree as evolutionary transitions. There are two extreme solutions:
 the "best", most _optimistic_ and the "worst", most _pessimistic_ picking.
 
-Let $c$ be the maximal number of non-intersecting contrasting pairs (see [Brynildsrud, 2016](brynildsrud-2016)).
+Let $c$ be the maximal number of non-intersecting contrasting pairs (see [Brynildsrud, 2016][brynildsrud-2016]).
 
 - A "best" picking is one with $c$ contrasting pairs where as many as possible ( $b$ ) _support_ the hypothesis.
 - A "worst" picking is one with $c$ contrasting pairs where as many as possible ( $w$ ) _contradict_ the hypothesis.
 
 The null hypothesis ( $H_{0}$ ) is that the number of $b$ (or $w$ , respectively) does not differ significantly from $c/2$.
 
-The _p_-values are calculated using the [binomial test](binomial-test):
+The _p_-values are calculated using the [binomial test][binomial-test]:
 
 - "best" _p_-value: binom_test( $b$ , n= $c$ )
 - "worst" _p_-value: binom_test( $w$ , n= $c$ )
 
 **Interpretation**
 
-It is not clear how to interpret these _p_-values or the range between them ([Brynildsrud, 2016](brynildsrud-2016)). 
+It is not clear how to interpret these _p_-values or the range between them ([Brynildsrud, 2016][brynildsrud-2016]). 
 To get a more readily interpretable _p_-value, read the section on the permutation test below.
 
 Scoary 2's parameter `worst_cutoff` allows one to drop traits where no gene has a "worst" _p_-value lower than a
@@ -50,11 +50,11 @@ certain threshold.
 **Downsides**
 
 The pairwise comparisons test is arguably too conservative because it only takes into account a fraction of the 
-available data. ([Maddison, 2014](maddison-2014), [Felsenstein, 1985](felsenstein-1985), [Grafen, 1996](grafen-1996))
+available data. ([Maddison, 2014][maddison-2014], [Felsenstein, 1985][felsenstein-1985], [Grafen, 1996][grafen-1996])
 
 **Further reading**
 
-See [Read & Nee, 1995](read-1995), [Maddison, 2000](maddison-2000), [Brynildsrud, 2016](brynildsrud-2016)
+See [Read & Nee, 1995][read-1995], [Maddison, 2000][maddison-2000], [Brynildsrud, 2016][brynildsrud-2016]
 
 # Post-hoc permutation test
 

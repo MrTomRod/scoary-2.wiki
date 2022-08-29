@@ -51,8 +51,8 @@ In reality, we recommend filtering out non-significant traits, for example with
 Table that contains one row per trait analyzed, summarizing the result. Rows:
 
 - `Trait`: name of the trait
-- `best_fisher_p`: uncorrected _p_-value of [Fisher's test](fisher) for the "best" gene
-- `best_fisher_q`: multiple testing corrected _p_-value of [Fisher's test](fisher) for the "best" gene
+- `best_fisher_p`: uncorrected _p_-value of [Fisher's test][fisher] for the "best" gene
+- `best_fisher_q`: multiple testing corrected _p_-value of [Fisher's test][fisher] for the "best" gene
 - `best_empirical_p`: _p_-value of the post-hoc permutation test for the "best" gene
 - `best_fq*ep`: product of `fisher_q` and `empirical_p` for the "best" gene
 - `...`: potential additional metadata columns from `trait-info.tsv`
@@ -85,12 +85,12 @@ This folder contains a subfolder for each trait. These subfolders contain the fo
     - `Name`: Description of the gene from `gene_info.tsv` (optional)
     - `g+t+`: Number of isolates that have the gene (`g+`) and have the trait (`t+`)
     - `g+t-`, `g-t+`,  `g-t-`: See `g+t+`. These four numbers constitute the input for Fisher's test.
-    - `sensitivity`: The [sensitivity](sensitivity-and-specificity) if using the presence of this gene as a
+    - `sensitivity`: The [sensitivity][sensitivity-and-specificity] if using the presence of this gene as a
       diagnostic test to determine trait-positivity
-    - `specificity`: The [specificity](sensitivity-and-specificity) if using the non-presence of this gene as a
+    - `specificity`: The [specificity][sensitivity-and-specificity] if using the non-presence of this gene as a
       diagnostic test to determine trait-negativity
-    - `odds_ratio`: [Odds ration](odds-ratio) (quantifies the strength of the association)
-    - `fisher_p`, `fisher_q`: corrected and uncorrected _p_-value of [Fisher's test](fisher)
+    - `odds_ratio`: [Odds ration][odds-ratio] (quantifies the strength of the association)
+    - `fisher_p`, `fisher_q`: corrected and uncorrected _p_-value of [Fisher's test][fisher]
     - `empirical_p`: _p_-value of the post-hoc permutation test for the "best" gene
     - `fq*ep`: product of `fisher_q` and `empirical_p`
     - `contrasting`: The maximum number of pairs that contrast in both gene and trait characters that can be drawn
@@ -140,5 +140,3 @@ Contains log files
 [sensitivity-and-specificity]: https://en.wikipedia.org/wiki/Sensitivity_and_specificity
 [fisher]: (https://en.wikipedia.org/wiki/Fisher%27s_exact_test)
 [odds-ratio]: (https://en.wikipedia.org/wiki/Odds_ratio)
-[phylocanvas]: https://www.phylocanvas.gl/docs/
-[phylocanvas-shapes]: https://www.phylocanvas.gl/docs/constants.html#shapes
