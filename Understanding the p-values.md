@@ -14,7 +14,7 @@ is not conservative enough and cannot be interpreted straightforwardly.
 
 **Further reading**
 
-See [Wikipedia][fisher], [fast-fisher Python library][fast-fisher]
+[Wikipedia][fisher], [fast-fisher Python library][fast-fisher]
 
 # Best / worst pairwise comparisons
 
@@ -54,7 +54,7 @@ available data. ([Maddison, 2014][maddison-2014], [Felsenstein, 1985][felsenstei
 
 **Further reading**
 
-See [Read & Nee, 1995][read-1995], [Maddison, 2000][maddison-2000], [Brynildsrud, 2016][brynildsrud-2016]
+[Read & Nee, 1995][read-1995], [Maddison, 2000][maddison-2000], [Brynildsrud, 2016][brynildsrud-2016]
 
 # Post-hoc permutation test
 
@@ -73,6 +73,10 @@ then the empirical _p_-value is $(r+1)/(N+1)$.
 - Permutation tests are computationally intensive
 - The criticism of pairwise comparisons mentioned [above](#best--worst-pairwise-comparisons) also applies 
 (too conservative).
+
+**Further reading**
+
+[Brynildsrud, 2016][brynildsrud-2016]
 
 # Product of Fisher's q-value and post-hoc test (`fq*ep`)
 
