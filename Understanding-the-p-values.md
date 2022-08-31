@@ -5,6 +5,8 @@ Fisher's test determines if there are nonrandom associations between two categor
 Scoary 2 uses Fisher's test to remove uncorrelated genes from the analysis.
 This avoids having to run the computationally intensive post-hoc test for all genes.
 
+Because many genes are tested, Fisher's test _p_-value is adjusted for [multiple testing](https://en.wikipedia.org/wiki/Multiple_comparisons_problem).
+
 **Interpretation**
 
 Importantly, one of its assumptions are violated in mGWAS: _Each isolate does not have a random and
