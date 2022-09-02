@@ -146,8 +146,9 @@ population structure (best/worst/permutet _p_-values).
 - "worst" _p_-value: 1
 - permuted _p_-value: 1
 
-Here, the trait and the gene strongly correlate as strongly as in example 1 (Fisher's test), but there is only one
-evolutionary transition, constituting weak evidence for causality, as illustrated by the best/worst/permutet _p_-values.
+Here, the trait and the gene correlate as strongly as in example 1 (Fisher's test), but there is only one evolutionary
+transition. We conclude that the data constitutes weak evidence for causality, as illustrated by the
+best/worst/permutet _p_-values.
 
 # Product of Fisher's q-value and post-hoc test (`fq*ep`)
 
