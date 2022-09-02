@@ -1,4 +1,6 @@
-# Fisher's test
+# Statistical tests used in Scoary
+
+## Fisher's test
 
 Fisher's test determines if there are nonrandom associations between two categorical variables.
 
@@ -8,18 +10,24 @@ This avoids having to run the computationally intensive post-hoc test for all ge
 Because many genes are tested, Fisher's test _p_-value is adjusted for [multiple testing][multiple-testing],
 resulting in a [_q_-value][q-value].
 
-**Interpretation**
 
-Importantly, one of its assumptions are violated in mGWAS: _Each isolate does not have a random and
-independently distributed probability of exhibiting each state._ (Why? See
-[Brynildsrud, 2016, Figure 2][brynildsrud-2016-fig2].) For this reason, the resulting _p_-value
-is not conservative enough and cannot be interpreted straightforwardly.
+**Advantages**
+
+Simple and fast test that measures how strongly a gene and a trait correlate.
+
+**Disadvantages**
+
+Importantly, one of its assumptions are violated in mGWAS: _Each isolate does not have a random and independently
+distributed probability of exhibiting each state._ (Why? See [Brynildsrud, 2016, Figure 2][brynildsrud-2016-fig2].)
+
+For this reason, the resulting _p_-value is not conservative enough and cannot be interpreted straightforwardly. To deal
+with this, Scoary includes pairwise comparisons post-hoc tests, see below.
 
 **Further reading**
 
 [Wikipedia][fisher], [fast-fisher Python library][fast-fisher]
 
-# Best / worst pairwise comparisons
+## Best / worst pairwise comparisons
 
 In contrast to Fisher's test, the pairwise comparisons test takes population structure into account:
 Instead of considering each isolate as an independent sample, this test focuses on evolutionary transitions. The goal is
@@ -69,7 +77,7 @@ of datasets with very many traits and strong population structure effects (for e
 
 [Read & Nee, 1995][read-1995], [Maddison, 2000][maddison-2000], [Brynildsrud, 2016][brynildsrud-2016]
 
-# Post-hoc permutation test
+## Post-hoc permutation test
 
 The goal here is to calculate a _p_-value based on pairwise comparisons that is more readily interpretable than the
 "best" / "worst" _p_-values described above.
@@ -103,6 +111,43 @@ available data. ([Maddison, 2014][maddison-2014], [Felsenstein, 1985][felsenstei
 **Further reading**
 
 [Brynildsrud, 2016][brynildsrud-2016]
+
+# Illustration
+
+To illustrate what these _p_-values mean, let's consider these two examples:
+
+- blue: `g+t+` (gene present, trait present)
+- green: `g-t-` (gene absent, trait absent)
+
+**Example 1**
+
+![good evidence for causality](media/phylo-good.svg)
+
+- Fisher's test: 0.00016
+- $c$: 8 (eight non-intersecting contrasting pairs can be made)
+- $b$: 8 (all of them support the hypothesis: `g-t-` | `g+t+`)
+- $w$: 0 (none contradict the hypothesis: `g-t+` | `g+t-`)
+- "best" _p_-value: 0.0078
+- "worst" _p_-value: 0.0078
+- permuted _p_-value: 0.083
+
+Here, the trait and the gene strongly correlate (Fisher's test) _and_ that the correlation does not come from the 
+population structure (best/worst/permutet _p_-values).
+
+**Example 2**
+
+![bad evidence for causality](media/phylo-bad.svg)
+
+- Fisher's test: 0.00016
+- $c$: 1 (only one contrasting pair possible: at the root node)
+- $b$: 1 (this pair supports the hypothesis)
+- $w$: 0 (none contradict the hypothesis: `g-t+` | `g+t-`)
+- "best" _p_-value: 1
+- "worst" _p_-value: 1
+- permuted _p_-value: 1
+
+Here, the trait and the gene strongly correlate as strongly as in example 1 (Fisher's test), but there is only one
+evolutionary transition, constituting weak evidence for causality, as illustrated by the best/worst/permutet _p_-values.
 
 # Product of Fisher's q-value and post-hoc test (`fq*ep`)
 
