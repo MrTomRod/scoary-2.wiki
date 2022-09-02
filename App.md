@@ -25,15 +25,15 @@ Navigate to `overview.html` in your browser or open our [example output][example
 
 **Explanation:**
 
-- Left: dendrogram of traits.
-- Middle: negative logarithms of the _p_-values calculated by Scoary 2
+- **A)** Dendrogram of traits.
+- **B)** Negative logarithms of the _p_-values calculated by Scoary 2
   - _p_-values range from high (left) to low (right)
   - meaning of the symbols:
     - `f`: the _p_-value from [Fisher’s test][fisher]
     - `e`: the _p_-value from the post-hoc test
     - `*`: the product of the two values
-- Right: names of the traits
-- Very right: Pop-up that shows up when hovering over the traits in the dendrogram
+- **C)** Trait names
+- **D)** Pop-up that shows up when hovering over the traits in the dendrogram
 
 **See also:** [Understanding the _p_-values](Understanding%20the%20p-values)
 
