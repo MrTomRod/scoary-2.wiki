@@ -2,14 +2,13 @@
 
 ## Fisher's test
 
-Fisher's test determines if there are nonrandom associations between two categorical variables.
+Fisher's test determines if there are associations between two categorical variables.
 
 Scoary 2 uses Fisher's test to remove uncorrelated genes from the analysis.
 This avoids having to run the computationally intensive post-hoc test for all genes.
 
-Because many genes are tested, Fisher's test _p_-value is adjusted for [multiple testing][multiple-testing],
+Because many genes are tested, [Fisher's test][fisher] _p_-value is adjusted for [multiple testing][multiple-testing],
 resulting in a [_q_-value][q-value].
-
 
 **Advantages**
 
@@ -17,11 +16,13 @@ Simple and fast test that measures how strongly a gene and a trait correlate.
 
 **Disadvantages**
 
-Importantly, one of its assumptions are violated in mGWAS: _Each isolate does not have a random and independently
-distributed probability of exhibiting each state._ (Why? See [Brynildsrud, 2016, Figure 2][brynildsrud-2016-fig2].)
+Importantly, one of the assumptions of Fisher's test is violated in mGWAS: _Each isolate does not have a random and
+independently distributed probability of exhibiting each state._
+(Why? See [Brynildsrud, 2016, Figure 2][brynildsrud-2016-fig2].)
 
-For this reason, the resulting _p_-value is not conservative enough and cannot be interpreted straightforwardly. To deal
-with this, Scoary includes pairwise comparisons post-hoc tests, see below.
+For this reason, the resulting _p_-value is not conservative enough and cannot be interpreted straightforwardly:
+Fisher's test will likely find too many significant associations. To deal with this, Scoary includes pairwise
+comparisons post-hoc tests, see below.
 
 **Further reading**
 
@@ -37,8 +38,8 @@ See [Brynildsrud, 2016][brynildsrud-2016].
 
 **Calculation**
 
-There are many ways of "picking" nodes in the tree as evolutionary transitions. There are two extreme solutions:
-the "best", most _optimistic_ and the "worst", most _pessimistic_ picking.
+There are many ways of "picking" nodes in the tree as evolutionary transitions. Scoary 2 implements two extreme
+solutions: the "best", most _optimistic_ and the "worst", most _pessimistic_ picking.
 
 Let $c$ be the maximal number of non-intersecting contrasting pairs (see [Brynildsrud, 2016][brynildsrud-2016]).
 
@@ -112,6 +113,11 @@ available data. ([Maddison, 2014][maddison-2014], [Felsenstein, 1985][felsenstei
 
 [Brynildsrud, 2016][brynildsrud-2016]
 
+# Product of Fisher's q-value and post-hoc test (`fq*ep`)
+
+This is **not a _p_-value** and cannot be interpreted as such.
+It is merely used as an empirically-derived score in Scoary 2 to sort the genes by how promising they are.
+
 # Illustration
 
 To illustrate what these _p_-values mean, let's consider these two examples:
@@ -131,7 +137,7 @@ To illustrate what these _p_-values mean, let's consider these two examples:
 - "worst" _p_-value: 0.0078
 - permuted _p_-value: 0.083
 
-Here, the trait and the gene strongly correlate (Fisher's test) _and_ that the correlation does not come from the 
+Here, the trait and the gene strongly correlate (Fisher's test) _and_ that the correlation does not come from the
 population structure (best/worst/permutet _p_-values).
 
 **Example 2**
@@ -149,11 +155,6 @@ population structure (best/worst/permutet _p_-values).
 Here, the trait and the gene correlate as strongly as in example 1 (Fisher's test), but there is only one evolutionary
 transition. We conclude that the data constitutes weak evidence for causality, as illustrated by the
 best/worst/permutet _p_-values.
-
-# Product of Fisher's q-value and post-hoc test (`fq*ep`)
-
-This is **not a _p_-value** and cannot be interpreted as such.
-It is merely used as an empirically-derived score in Scoary 2 to sort the genes by how promising they are.
 
 
 [multiple-testing]: https://en.wikipedia.org/wiki/Multiple_comparisons_problem
