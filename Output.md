@@ -10,7 +10,7 @@ scoary \
     --genes Gene_presence_absence.csv \
     --traits Tetracycline_resistance.csv \
     --outdir out \
-    --n-permut 1000
+    --n-permut 10000
 ```
 
 </details>

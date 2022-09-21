@@ -19,7 +19,8 @@ This will start a web server to host your entire directory listing at http://loc
 
 ## overview.html
 
-Navigate to `overview.html` in your browser or open our [example output][example-output-small].
+Navigate to `overview.html` in your browser or open our example output: [small dataset][example-output-small] or 
+[large dataset][example-output-large].
 
 ![overview.html](media/overview.png)
 
@@ -151,6 +152,7 @@ The file `app/config.json` modifies the behavior of `trait.html`.
 
 
 [example-output-small]: https://scoary.bioinformatics.unibe.ch/scoary-1-tetracycline/overview.html
+[example-output-large]: https://scoary.bioinformatics.unibe.ch/44-propioni/overview.html
 [example-output-large-trait]: https://scoary.bioinformatics.unibe.ch/44-propioni/trait.html?trait=lc:Compound_8812
 [fisher]: https://en.wikipedia.org/wiki/Fisher%27s_exact_test
 [ncbi-pgap]: https://github.com/ncbi/pgap/wiki/
