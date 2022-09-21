@@ -134,9 +134,9 @@ See section [How to use the app](App)
 Contains log files
 
 
-[example-output-small]: https://gfv-oberburg.ch/FILES/SCOARY2_TETR/overview.html
-[example-output-large]: https://gfv-oberburg.ch/FILES/SCOARY2.2/overview.html
-[example-output-large-trait]: https://gfv-oberburg.ch/FILES/SCOARY2.2/trait.html?trait=lc:Compound_8812
+[example-output-small]: https://scoary.bioinformatics.unibe.ch/scoary-1-tetracycline/overview.html
+[example-output-large]: https://scoary.bioinformatics.unibe.ch/44-propioni/overview.html
+[example-output-large-trait]: https://scoary.bioinformatics.unibe.ch/44-propioni/trait.html?trait=lc:Compound_8812
 [sensitivity-and-specificity]: https://en.wikipedia.org/wiki/Sensitivity_and_specificity
 [fisher]: https://en.wikipedia.org/wiki/Fisher%27s_exact_test
 [odds-ratio]: https://en.wikipedia.org/wiki/Odds_ratio
