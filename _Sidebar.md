@@ -1,0 +1,12 @@
+# Table of Contents
+
+- [Home](https://github.com/MrTomRod/scoary-2/wiki)
+- [Installation](https://github.com/MrTomRod/scoary-2/wiki/Installation)
+- [Usage and Manual](https://github.com/MrTomRod/scoary-2/wiki/Usage)
+  - [Tutorial](https://github.com/MrTomRod/scoary-2/wiki/Tutorial)
+  - [Input](https://github.com/MrTomRod/scoary-2/wiki/Input)
+  - [Output](https://github.com/MrTomRod/scoary-2/wiki/Output)
+  - [Understanding the p values](https://github.com/MrTomRod/scoary-2/wiki/Understanding-the-p-values)
+- [App](https://github.com/MrTomRod/scoary-2/wiki/App)
+- Advanced
+  - [Usage as Python library](https://github.com/MrTomRod/scoary-2/wiki/Usage-as-Python-library)
