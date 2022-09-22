@@ -5,6 +5,8 @@
 Two different file formats are supported: `binary` and `numeric`.
 The parameter `--trait-data-type` tells Scoary 2 how to read the traits file.
 
+The file may contain missing values, indicated by one of the following symbols: `NA`, `NaN`, `-`, `.` or empty string.
+
 **binary traits:**
 
 | Trait     | trait-1 | trait-2 | trait-3 |
@@ -56,6 +58,8 @@ The parameter `--gene-data-type` tells Scoary 2 how to read the genes file, for 
 
 - `--gene-data-type gene-count:,`: the genes-file is of type `gene-count` and the delimiter is `,` (Roary)
 - `--gene-data-type gene-list:\t`: the genes-file is of type `gene-list` and the delimiter is `\t` (OrthoFinder)
+
+This file may _not_ contain missing values.
 
 **gene-count:**
 
