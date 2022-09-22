@@ -8,5 +8,7 @@
   - [Output](https://github.com/MrTomRod/scoary-2/wiki/Output)
   - [Understanding the p values](https://github.com/MrTomRod/scoary-2/wiki/Understanding-the-p-values)
 - [App](https://github.com/MrTomRod/scoary-2/wiki/App)
+  - [overview.html](https://github.com/MrTomRod/scoary-2/wiki/App#overviewhtml)
+  - [trait.html](https://github.com/MrTomRod/scoary-2/wiki/App#traithtml)
 - Advanced
   - [Usage as Python library](https://github.com/MrTomRod/scoary-2/wiki/Usage-as-Python-library)
