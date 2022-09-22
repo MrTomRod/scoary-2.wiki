@@ -2,7 +2,7 @@
 
 - [Home](https://github.com/MrTomRod/scoary-2/wiki)
 - [Installation](https://github.com/MrTomRod/scoary-2/wiki/Installation)
-- [Usage and Manual](https://github.com/MrTomRod/scoary-2/wiki/Usage)
+- [Usage](https://github.com/MrTomRod/scoary-2/wiki/Usage) and [Manual](https://github.com/MrTomRod/scoary-2/wiki/Usage#manual)
   - [Tutorial](https://github.com/MrTomRod/scoary-2/wiki/Tutorial)
   - [Input](https://github.com/MrTomRod/scoary-2/wiki/Input)
   - [Output](https://github.com/MrTomRod/scoary-2/wiki/Output)
