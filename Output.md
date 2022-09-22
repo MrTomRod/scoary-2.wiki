@@ -17,7 +17,7 @@ scoary \
 
 See output [here][example-output-small].
 
-**b) Large OrthoFinder-based dataset**
+**b) Large metabolomics dataset (OrthoFinder)**
 
 <details>
   <summary>How Scoary was run</summary>
@@ -28,10 +28,11 @@ See output [here][example-output-small].
     --gene-data-type 'gene-list:\t' \
     --gene-info N0_best_names.tsv \
     --traits traits.tsv \
-    --trait-data-type 'gaussian:\t' \
+    --trait-data-type 'gaussian:kmeans:\t' \
     --trait-info trait_info.tsv \
     --isolate-info isolate_info.tsv \
-    --n-permut 300 \
+    --multiple_testing bonferroni:0.01 \
+    --n-permut 100 \
     --n-cpus 7 \
     --outdir out
 # the following are optional: gene-info, trait-info, isolate-info
@@ -39,10 +40,8 @@ See output [here][example-output-small].
 
 </details>
 
-See output of a huge, unfiltered dataset [here][example-output-large].
-(Takes a few seconds to load. The dendrogram is 20 MB in size.)
-In reality, we recommend filtering out non-significant traits, for example with
-`--multiple_testing bonferroni:0.01`.
+See output of a metabolomics dataset [here][example-output-large].
+We recommend using `limit_traits` and a low `n-permut` to determine the optimal Scoary parameters before crunching the full dataset. If the dataset has a particularly strong population structure, also use `worst_cutoff` to remove traits that merely correlate with the phylogeny. (See [manual][manual].)
 
 # Output files
 
@@ -134,8 +133,9 @@ See section [How to use the app](App)
 Contains log files
 
 
-[example-output-small]: https://scoary.bioinformatics.unibe.ch/scoary-1-tetracycline/overview.html
-[example-output-large]: https://scoary.bioinformatics.unibe.ch/44-propioni/overview.html
+[example-output-small]: https://scoary.bioinformatics.unibe.ch/scoary-1-tetracycline/
+[example-output-large]: https://scoary.bioinformatics.unibe.ch/44-propioni/
+[manual]: https://github.com/MrTomRod/scoary-2/wiki/Usage#manual
 [example-output-large-trait]: https://scoary.bioinformatics.unibe.ch/44-propioni/trait.html?trait=lc:Compound_8812
 [sensitivity-and-specificity]: https://en.wikipedia.org/wiki/Sensitivity_and_specificity
 [fisher]: https://en.wikipedia.org/wiki/Fisher%27s_exact_test
