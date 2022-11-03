@@ -96,7 +96,7 @@ The file `app/config.json` modifies the behavior of `trait.html`.
 - `tree-config`: Configuration for the phylogenetic tree (visualized using [phylocanvas.gl][phylocanvas])
   - `type`: options: `Diagonal`, `Hierarchical`, `Radial`, `Rectangular`
   - `leaf-nodes`: options for `shape` property: click [here][phylocanvas-shapes]
-- `link-config`: Configure the app to link with external pages
+- `link-config`: Configure the app to link with external pages (custom URLs)
   - `single-gene`: template string
     - used in coverage matrix (**E**)
     - placeholder: `{gene}`
