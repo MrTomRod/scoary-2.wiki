@@ -72,7 +72,7 @@ This SVG image file is made interactive in output.html. It contains:
 
 Makes `overview_plot.svg` interactive and links traits to `traits.html`
 
-See section [How to use the app](#how-to-use-the-app)
+See section [How to use the app](App)
 
 ## `traits` (folder)
 
@@ -110,7 +110,7 @@ Shows a phylogenetic tree of the isolates, the tables `results.tsv` and `coverag
 a pie chart that shows how the orthogene and the trait intersect in the dataset and
 a histogram of the continuous values, colored by whether each isolates has the orthogene and the trait.
 
-See section [How to use the app](#how-to-use-the-app)
+See section [How to use the app](App)
 
 ## `binarized_traits.tsv`
 
