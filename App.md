@@ -27,6 +27,7 @@ Navigate to `overview.html` in your browser or open our example output: [small d
 **Explanation:**
 
 - **A)** Dendrogram of traits.
+  - blue rectangle: highlights a cluster of potentially related metabolites
 - **B)** Negative logarithms of the _p_-values calculated by Scoary 2
   - _p_-values range from high (left) to low (right)
   - meaning of the symbols:

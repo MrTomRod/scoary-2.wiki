@@ -6,11 +6,16 @@
   <summary>How Scoary was run</summary>
 
 ```shell
+# download dataset
+wget --recursive -nd --no-parent -A csv,tsv https://scoary.bioinformatics.unibe.ch/datasets/scoary-1-tetracycline/
+# run Scoary2
 scoary \
     --genes Gene_presence_absence.csv \
+    --gene-info gene-info.tsv \
     --traits Tetracycline_resistance.csv \
     --outdir out \
     --n-permut 10000
+# the argument gene-info is optional
 ```
 
 </details>
@@ -23,17 +28,21 @@ See output [here][example-output-small].
   <summary>How Scoary was run</summary>
 
 ```shell
- scoary \
+# download dataset
+wget --recursive -nd --no-parent -A tsv https://scoary.bioinformatics.unibe.ch/datasets/44-propioni/
+# run Scoary2
+scoary \
     --genes N0.tsv \
     --gene-data-type 'gene-list:\t' \
     --gene-info N0_best_names.tsv \
-    --traits traits.tsv \
+    --traits traits_44_noraw.tsv \
     --trait-data-type 'gaussian:kmeans:\t' \
-    --trait-info trait_info.tsv \
-    --isolate-info isolate_info.tsv \
-    --multiple_testing bonferroni:0.01 \
-    --n-permut 100 \
-    --n-cpus 7 \
+    --trait-info traits_info_44_noraw.tsv \
+    --isolate-info isolate_info_44.tsv \
+    --multiple_testing bonferroni:0.1 \
+    --n-permut 1000 \
+    --n-cpus 8 \
+    --random-state 42 \
     --outdir out
 # the following are optional: gene-info, trait-info, isolate-info
 ```

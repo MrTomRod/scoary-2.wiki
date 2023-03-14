@@ -71,11 +71,11 @@ FLAGS
     --multiple_testing=MULTIPLE_TESTING
         Type: str
         Default: 'bonferroni:0.999'
-        "method:cutoff" for filtering genes after Fisher's test, where cutoff is a number and method is one of [bonferroni, sidak, holm-sidak, holm, simes-hochberg, hommel, fdr_bh, fdr_by,  fdr_tsbh, fdr_tsbky]
+        "method:cutoff" for filtering genes after Fisher's test, where cutoff is a number that specifies the FWER and method is one of [native, bonferroni, sidak, holm-sidak, holm, simes-hochberg, hommel, fdr_bh, fdr_by,  fdr_tsbh, fdr_tsbky]. Alternatively, the method can be 'native': then, the cutoff targets the uncorrected p-value from Fisher's test.
     --worst_cutoff=WORST_CUTOFF
         Type: Optional[float]
         Default: None
-        Drop traits if no gene with "worst" pvalue lower than threshold. Recommended if dataset contains multiple species
+        Drop traits if no gene with "worst" p-value lower than threshold. Recommended if dataset contains multiple species
     --max_genes=MAX_GENES
         Type: Optional[int]
         Default: None
