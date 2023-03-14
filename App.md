@@ -28,7 +28,7 @@ Navigate to `overview.html` in your browser or open our example output: [small d
 
 - **A)** Dendrogram of traits.
   - blue rectangle: highlights a cluster of potentially related metabolites
-- **B)** Negative logarithms of the _p_-values calculated by Scoary 2
+- **B)** Negative logarithms of the _p_-values calculated by Scoary2
   - _p_-values range from high (left) to low (right)
   - meaning of the symbols:
     - `f`: the _p_-value from [Fisher’s test][fisher]
@@ -52,7 +52,7 @@ our [example output][example-output-large-trait].
 
 ![trait.html](media/trait.png)
 
-The second page (trait.html) of the Scoary 2 data exploration tool.
+The second page (trait.html) of the Scoary2 data exploration tool.
 
 **Explanation:**
 
