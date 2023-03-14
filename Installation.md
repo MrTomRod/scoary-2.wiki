@@ -1,4 +1,4 @@
-You can either install Scoary 2 directly into a (virtual) Python environment or use a container.
+You can either install Scoary2 directly into a (virtual) Python environment or use a container.
 
 # Python
 
