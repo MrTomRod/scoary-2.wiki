@@ -4,7 +4,7 @@
 
 Fisher's test determines if there are associations between two categorical variables.
 
-Scoary 2 uses Fisher's test to remove uncorrelated genes from the analysis.
+Scoary2 uses Fisher's test to remove uncorrelated genes from the analysis.
 This avoids having to run the computationally intensive post-hoc test for all genes.
 
 Because many genes are tested, [Fisher's test][fisher] _p_-value is adjusted for [multiple testing][multiple-testing],
@@ -38,7 +38,7 @@ See [Brynildsrud, 2016][brynildsrud-2016].
 
 **Calculation**
 
-There are many ways of "picking" nodes in the tree as evolutionary transitions. Scoary 2 implements two extreme
+There are many ways of "picking" nodes in the tree as evolutionary transitions. Scoary2 implements two extreme
 solutions: the "best", most _optimistic_ and the "worst", most _pessimistic_ picking.
 
 Let $c$ be the maximal number of non-intersecting contrasting pairs (see [Brynildsrud, 2016][brynildsrud-2016]).
@@ -70,7 +70,7 @@ available data. ([Maddison, 2014][maddison-2014], [Felsenstein, 1985][felsenstei
 
 **Note**
 
-Scoary 2's parameter `worst_cutoff` allows one to skip traits where no gene has a "worst" _p_-value lower than a
+Scoary2's parameter `worst_cutoff` allows one to skip traits where no gene has a "worst" _p_-value lower than a
 certain threshold, i.e. traits that very strongly correlate with the phylogeny. This can greatly speed up the analysis
 of datasets with very many traits and strong population structure effects (for example: multiple species).
 
@@ -116,7 +116,7 @@ available data. ([Maddison, 2014][maddison-2014], [Felsenstein, 1985][felsenstei
 # Product of Fisher's q-value and post-hoc test (`fq*ep`)
 
 This is **not a _p_-value** and cannot be interpreted as such.
-It is merely used as an empirically-derived score in Scoary 2 to sort the genes by how promising they are.
+It is merely used as an empirically-derived score in Scoary2 to sort the genes by how promising they are.
 
 # Illustration
 
