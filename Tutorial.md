@@ -35,15 +35,15 @@ annotate_orthogroups \
   --out N0_best_names.tsv
 ```
 
-**Run Scoary 2**
+**Run Scoary2**
 
 Option 1: Via Python
 
 ```shell
-# install Scoary 2
+# install Scoary2
 pip install scoary-2
 
-# run Scoary 2
+# run Scoary2
 scoary \
   --genes fastas/OrthoFinder/$ORTHOFINDER_RUN/Phylogenetic_Hierarchical_Orthogroups/N0.tsv \
   --gene-data-type 'gene-list:\t' \
