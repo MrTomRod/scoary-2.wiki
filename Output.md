@@ -74,7 +74,7 @@ The "best" gene is defined as the gene with the lowest `best_fq*ep` score.
 This SVG image file is made interactive in output.html. It contains:
 
 - Left: Dendrogram of traits.
-- Middle: negative logarithms of `best_fisher_q`, `best_empirical_p` and `best_fq*ep` calculated by Scoary 2.
+- Middle: negative logarithms of `best_fisher_q`, `best_empirical_p` and `best_fq*ep` calculated by Scoary2.
 - Right: names of the traits.
 
 ## `overview.html`
