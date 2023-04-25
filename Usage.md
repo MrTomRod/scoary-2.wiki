@@ -10,7 +10,7 @@ This page describes how to format the input files: [Input](Input).
 
 ```shell
 # Dataset from Scoary 1: genes in Roary gene count format
-scoary \
+scoary2 \
     --genes Gene_presence_absence.csv \
     --traits Tetracycline_resistance.csv \
     --outdir out \
@@ -20,7 +20,7 @@ scoary \
 **OrthoFinder-style dataset with numeric traits**
 
 ```shell
- scoary \
+ scoary2 \
     --genes N0.tsv \
     --gene-data-type 'gene-list:\t' \
     --traits traits.tsv \
@@ -33,7 +33,7 @@ scoary \
 **OrthoFinder-style dataset + numeric traits + gene-info + trait-info + isolate-info**
 
 ```shell
- scoary \
+ scoary2 \
     --genes N0.tsv \
     --gene-data-type 'gene-list:\t' \
     --gene-info N0_best_names.tsv \
@@ -53,7 +53,7 @@ More info:
 - [Input](https://github.com/MrTomRod/scoary-2/wiki/Input)
 - [Output](https://github.com/MrTomRod/scoary-2/wiki/Output)
 
-Below is the output of `scoary --help`:
+Below is the output of `scoary2 --help`:
 
 ```text
 POSITIONAL ARGUMENTS
@@ -136,4 +136,8 @@ FLAGS
         Type: Optional[(<class ...
         Default: None
         Limit the analysis to traits n to m. Useful for debugging. Example: "(0, 10)"
+    --version=VERSION
+        Type: bool
+        Default: False
+        Print software version of Scoary2 and exit.
 ```

@@ -9,7 +9,7 @@
 # download dataset
 wget --recursive -nd --no-parent -A csv,tsv https://scoary.bioinformatics.unibe.ch/datasets/scoary-1-tetracycline/
 # run Scoary2
-scoary \
+scoary2 \
     --genes Gene_presence_absence.csv \
     --gene-info gene-info.tsv \
     --traits Tetracycline_resistance.csv \
@@ -31,7 +31,7 @@ See output [here][example-output-small].
 # download dataset
 wget --recursive -nd --no-parent -A tsv https://scoary.bioinformatics.unibe.ch/datasets/44-propioni/
 # run Scoary2
-scoary \
+scoary2 \
     --genes N0.tsv \
     --gene-data-type 'gene-list:\t' \
     --gene-info N0_best_names.tsv \

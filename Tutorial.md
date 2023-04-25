@@ -44,7 +44,7 @@ Option 1: Via Python
 pip install scoary-2
 
 # run Scoary2
-scoary \
+scoary2 \
   --genes fastas/OrthoFinder/$ORTHOFINDER_RUN/Phylogenetic_Hierarchical_Orthogroups/N0.tsv \
   --gene-data-type 'gene-list:\t' \
   --gene-info N0_best_names.tsv \
@@ -62,7 +62,7 @@ Option 2: Via podman/docker
 ```shell
 # using docker? simply replace 'podman' with 'docker'
 podman run --rm -v ./:/data:Z troder/scoary-2 \
-  scoary \
+  scoary2 \
     --genes /data/fastas/OrthoFinder/$ORTHOFINDER_RUN/Phylogenetic_Hierarchical_Orthogroups/N0.tsv \
     --gene-data-type 'gene-list:\t' \
     --gene-info /data/N0_best_names.tsv \
