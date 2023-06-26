@@ -2,7 +2,7 @@ You can either install Scoary2 directly into a (virtual) Python environment or u
 
 # Python
 
-0) dependencies `gcc` and `python-devel`/`python-dev`
+0) dependencies `gcc-c++` and `python-devel`/`python-dev`
 1) create a virtual Python 3.10+ environment (recommended)
 2) install from [PyPi][pypi]: `pip install scoary-2`
 
