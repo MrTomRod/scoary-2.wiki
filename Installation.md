@@ -44,7 +44,7 @@ podman run --rm -v /path/to/data:/data:Z troder/scoary-2 \
 **How to start an interactive shell:**
 
 ```shell
-podman run -it --rm -v /home/thomas/PycharmProjects/scoary-2/data:/data:Z troder/scoary-2 /bin/bash
+podman run -it --rm -v $PWD:/data:Z troder/scoary-2 /bin/bash
 ```
 
 [pypi]: https://pypi.org/project/scoary-2/
