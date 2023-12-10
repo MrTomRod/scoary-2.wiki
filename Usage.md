@@ -71,8 +71,12 @@ FLAGS
     --multiple_testing=MULTIPLE_TESTING
         Type: str
         Default: 'bonferroni:0.999'
-        "method:cutoff" for filtering genes after Fisher's test, where cutoff is a number that specifies the FWER and method is one of [native, bonferroni, sidak, holm-sidak, holm, simes-hochberg, hommel, fdr_bh, fdr_by,  fdr_tsbh, fdr_tsbky]. Alternatively, the method can be 'native': then, the cutoff targets the uncorrected p-value from Fisher's test.
-    --worst_cutoff=WORST_CUTOFF
+        Apply multiple testing to the p-values of Fisher's test to account for the many genes/traits tested. Format: "method:cutoff". Cutoff is a number that specifies the FWER and method is one of [native, bonferroni, sidak, holm-sidak, holm, simes-hochberg, hommel, fdr_bh, fdr_by,  fdr_tsbh, fdr_tsbky]. If method is 'native': then, the cutoff targets the uncorrected p-value from Fisher's test.
+    --trait_wise_correction=TRAIT_WISE_CORRECTION
+        Type: bool
+        Default: False
+        Apply multiple testing correction to each trait separately. Not recommended as this can lead to many false positives!
+    -w, --worst_cutoff=WORST_CUTOFF
         Type: Optional[float]
         Default: None
         Drop traits if no gene with "worst" p-value lower than threshold. Recommended if dataset contains multiple species
@@ -96,7 +100,7 @@ FLAGS
         Type: Optional[str]
         Default: None
         Path to a custom tree in Newick format
-    --pairwise=PAIRWISE
+    -p, --pairwise=PAIRWISE
         Type: bool
         Default: True
         If False, only perform Fisher's test. If True, also perform pairwise comparisons algorithm.
@@ -128,6 +132,30 @@ FLAGS
         Type: str
         Default: 'gene-count:,'
         "<data_type>:<?delimiter>" How to read the genes table. Example: "gene-list:\t" for OrthoFinder N0.tsv table
+    -f, --force_binary_clustering=FORCE_BINARY_CLUSTERING
+        Type: bool
+        Default: False
+        Force clustering of binary data even if numeric data is available
+    -s, --symmetric=SYMMETRIC
+        Type: bool
+        Default: True
+        if True, correlated and anti-correlated traits will cluster together
+    -d, --distance_metric=DISTANCE_METRIC
+        Type: str
+        Default: 'jaccard'
+        distance metric (binary data only); See metric in https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cdist.html
+    --linkage_method=LINKAGE_METHOD
+        Type: str
+        Default: 'ward'
+        linkage method for clustering [single, complete, average, weighted, ward, centroid, median]
+    -o, --optimal_ordering=OPTIMAL_ORDERING
+        Type: bool
+        Default: True
+        whether to use optimal ordering; See scipy.cluster.hierarchy.linkage.
+    -c, --corr_method=CORR_METHOD
+        Type: str
+        Default: 'pearson'
+        correlation method (numeric data only) [pearson, kendall, spearman]
     --random_state=RANDOM_STATE
         Type: Optional[int]
         Default: None
@@ -136,7 +164,7 @@ FLAGS
         Type: Optional[(<class ...
         Default: None
         Limit the analysis to traits n to m. Useful for debugging. Example: "(0, 10)"
-    --version=VERSION
+    -v, --version=VERSION
         Type: bool
         Default: False
         Print software version of Scoary2 and exit.

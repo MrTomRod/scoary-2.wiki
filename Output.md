@@ -44,7 +44,12 @@ scoary2 \
     --n-cpus 8 \
     --random-state 42 \
     --outdir out
-# the following are optional: gene-info, trait-info, isolate-info
+
+# After identifying significant traits, consider running Scoary2 again with '--trait-wise-correction True'.
+# This will lead to many more traits in the output, including many false positives, but it will also show 
+# traits that may be related to the significant traits.
+
+# The following are optional: gene-info, trait-info, isolate-info
 ```
 
 </details>

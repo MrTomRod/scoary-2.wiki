@@ -54,7 +54,8 @@ scoary2 \
   --isolate-info isolate_info.tsv \
   --n-permut 200 \
   --n-cpus 1 \
-  --outdir out
+  --outdir out \
+  --multiple_testing native:0.99  # force some output by setting a high p-value threshold
 ```
 
 Option 2: Via podman/docker
@@ -72,7 +73,8 @@ podman run --rm -v ./:/data:Z troder/scoary-2 \
     --isolate-info /data/isolate_info.tsv \
     --n-permut 200 \
     --n-cpus 1 \
-    --outdir /data/out
+    --outdir /data/out \
+    --multiple_testing native:0.99  # force some output by setting a high p-value threshold
 ```
 
 **Look at the results**
