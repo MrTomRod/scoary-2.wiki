@@ -14,6 +14,7 @@ scoary2 \
     --gene-info gene-info.tsv \
     --traits Tetracycline_resistance.csv \
     --outdir out \
+    --multiple_testing native:0.05 \
     --n-permut 10000
 # the argument gene-info is optional
 ```
@@ -39,7 +40,7 @@ scoary2 \
     --trait-data-type 'gaussian:kmeans:\t' \
     --trait-info traits_info_44_noraw.tsv \
     --isolate-info isolate_info_44.tsv \
-    --multiple_testing bonferroni:0.1 \
+    --multiple_testing fdr_bh:0.1 \
     --n-permut 1000 \
     --n-cpus 8 \
     --random-state 42 \
@@ -54,8 +55,11 @@ scoary2 \
 
 </details>
 
-See output of a metabolomics dataset [here][example-output-large].
-We recommend using `limit_traits` and a low `n-permut` to determine the optimal Scoary parameters before crunching the full dataset. If the dataset has a particularly strong population structure, also use `worst_cutoff` to remove traits that merely correlate with the phylogeny. (See [manual][manual].)
+See output of a metabolomics dataset [here][example-output-large]. 
+Click [here][example-output-large-traitwise] to see the output of the same dataset, but with `--trait-wise-correction`.
+
+We recommend using `limit_traits` and a low `n-permut` to determine the optimal Scoary parameters before crunching the full dataset. 
+If the dataset has a particularly strong population structure, also use `worst_cutoff` to remove traits that merely correlate with the phylogeny. (See [manual][manual].)
 
 # Output files
 
@@ -149,6 +153,7 @@ Contains log files
 
 [example-output-small]: https://scoary.bioinformatics.unibe.ch/scoary-1-tetracycline/
 [example-output-large]: https://scoary.bioinformatics.unibe.ch/44-propioni/
+[example-output-large-traitwise]: https://scoary.bioinformatics.unibe.ch/44-propioni-traitwise/
 [manual]: https://github.com/MrTomRod/scoary-2/wiki/Usage#manual
 [example-output-large-trait]: https://scoary.bioinformatics.unibe.ch/44-propioni/trait.html?trait=lc:Compound_8812
 [sensitivity-and-specificity]: https://en.wikipedia.org/wiki/Sensitivity_and_specificity
