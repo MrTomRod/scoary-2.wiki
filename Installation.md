@@ -6,6 +6,13 @@ You can either install Scoary2 directly into a (virtual) Python environment or u
 1) create a virtual Python 3.10 environment (recommended): `python -m venv ./venv && source venv/bin/activate`
 2) install from [PyPi][pypi]: `pip install scoary-2`
 
+# Conda
+
+1) get [conda](https://docs.anaconda.com/free/anaconda/install/linux/)/[miniconda](https://docs.conda.io/projects/miniconda/en/latest/)
+2) create a new environment called 'scoary-2': `conda create -c conda-forge -n scoary-2 python=3.10 gxx`
+3) activate the environment: `conda activate scoary-2`
+4) install Scoary2: `pip install scoary-2`
+
 # Docker
 
 1) [get docker][get-docker]
