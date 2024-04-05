@@ -12,9 +12,13 @@ This page describes how to format the input files: [Input](Input).
 # Dataset from Scoary 1: genes in Roary gene count format
 scoary2 \
     --genes Gene_presence_absence.csv \
+    --gene-data-type 'gene-count:,' \
     --traits Tetracycline_resistance.csv \
     --outdir out \
     --n-permut 1000
+# If gene_presence_absence.csv is in gene-list format, use 
+#   --gene-data-type 'gene-list:,'
+# instead
 ```
 
 **OrthoFinder-style dataset with numeric traits**
