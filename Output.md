@@ -30,7 +30,7 @@ See output [here][example-output-small].
 
 ```shell
 # download dataset
-wget --recursive -nd --no-parent -A tsv https://scoary.bioinformatics.unibe.ch/datasets/44-propioni/
+wget --recursive -nd --no-parent -A tsv,txt https://scoary.bioinformatics.unibe.ch/datasets/44-propioni/
 # run Scoary2
 scoary2 \
     --genes N0.tsv \
@@ -39,6 +39,7 @@ scoary2 \
     --traits traits_44_noraw.tsv \
     --trait-data-type 'gaussian:kmeans:\t' \
     --trait-info traits_info_44_noraw.tsv \
+    --newicktree SpeciesTree_rooted.txt \
     --isolate-info isolate_info_44.tsv \
     --multiple_testing fdr_bh:0.1 \
     --n-permut 1000 \
@@ -46,7 +47,8 @@ scoary2 \
     --random-state 42 \
     --outdir out
 
-# After identifying significant traits, consider running Scoary2 again with '--trait-wise-correction True'.
+# After identifying significant traits, consider running Scoary2 again with '--trait-wise-correction True'
+# and '--multiple_testing bonferroni:0.999' to see the significant traits in context of the wider dataset.
 # This will lead to many more traits in the output, including many false positives, but it will also show 
 # traits that may be related to the significant traits.
 
@@ -102,10 +104,10 @@ This folder contains a subfolder for each trait. These subfolders contain the fo
     - `Name`: Description of the gene from `gene_info.tsv` (optional)
     - `g+t+`: Number of isolates that have the gene (`g+`) and have the trait (`t+`)
     - `g+t-`, `g-t+`,  `g-t-`: See `g+t+`. These four numbers constitute the input for Fisher's test.
-    - `sensitivity`: The [sensitivity][sensitivity-and-specificity] if using the presence of this gene as a
-      diagnostic test to determine trait-positivity
-    - `specificity`: The [specificity][sensitivity-and-specificity] if using the non-presence of this gene as a
-      diagnostic test to determine trait-negativity
+    - `sensitivity`: The [sensitivity][sensitivity-and-specificity] of using this gene as a diagnostic test to determine
+      trait-positivity; more details [here][issue-12-sens-spec]
+    - `specificity`: The [specificity][sensitivity-and-specificity] of using this gene as a diagnostic test to determine
+      trait-negativity; more details [here][issue-12-sens-spec]
     - `odds_ratio`: [Odds ration][odds-ratio] (quantifies the strength of the association)
     - `fisher_p`, `fisher_q`: corrected and uncorrected _p_-value of [Fisher's test][fisher]
     - `empirical_p`: _p_-value of the post-hoc permutation test for the "best" gene
@@ -159,3 +161,4 @@ Contains log files
 [sensitivity-and-specificity]: https://en.wikipedia.org/wiki/Sensitivity_and_specificity
 [fisher]: https://en.wikipedia.org/wiki/Fisher%27s_exact_test
 [odds-ratio]: https://en.wikipedia.org/wiki/Odds_ratio
+[issue-12-sens-spec]: https://github.com/MrTomRod/scoary-2/issues/12#issuecomment-2203394519
