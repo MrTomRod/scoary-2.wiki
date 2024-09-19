@@ -88,11 +88,11 @@ This file format contains the gene names which may be useful in working with the
 
 A tab-separated file that describes traits, for example:
 
-| Trait   | Description                 |
-|---------|-----------------------------|
-| trait_1 | resistance to tetracycline  |
-| trait_2 | facilitates gut adherance   |
-| trait_3 | turns the [frogs][alex] gay |
+| Trait   | Description                |
+|---------|----------------------------|
+| trait_1 | resistance to tetracycline |
+| trait_2 | facilitates gut adherance  |
+| trait_3 | digests tetracycline       |
 
 The table may contain multiple columns.
 
