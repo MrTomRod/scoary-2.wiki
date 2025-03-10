@@ -131,7 +131,7 @@ FLAGS
     --trait_data_type=TRAIT_DATA_TYPE
         Type: str
         Default: 'binary:,'
-        "<method>:<?cutoff>:<?covariance_type>:<?alternative>:<?delimiter>" How to read the traits table. Example: "gene-list:\t" for OrthoFinder N0.tsv table
+        "<method>:<?cutoff>:<?covariance_type>:<?alternative>:<?delimiter>" How to read the traits table. Example: "gene-list:\t" for OrthoFinder N0.tsv table. Possible values: *method*: {'gaussian', 'kmeans'}; *delimiter*: any single character (default: ','); *cutoff*: .5 <= cutoff < 1 (default: 0.85); *covariance_type*: {'tied', 'full', 'diag', 'spherical'} (default: tied); *alternative*: {'skip', 'kmeans'} (default: skip)
     --gene_data_type=GENE_DATA_TYPE
         Type: str
         Default: 'gene-count:,'
