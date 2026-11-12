@@ -108,8 +108,8 @@ This folder contains a subfolder for each trait. These subfolders contain the fo
       trait-positivity; more details [here][issue-12-sens-spec]
     - `specificity`: The [specificity][sensitivity-and-specificity] of using this gene as a diagnostic test to determine
       trait-negativity; more details [here][issue-12-sens-spec]
-    - `odds_ratio`: [Odds ration][odds-ratio] (quantifies the strength of the association)
-    - `fisher_p`, `fisher_q`: corrected and uncorrected _p_-value of [Fisher's test][fisher]
+    - `odds_ratio`: [Odds ratio][odds-ratio] (quantifies the strength of the association)
+    - `fisher_p`, `fisher_q`: uncorrected and corrected _p_-value of [Fisher's test][fisher]
     - `empirical_p`: _p_-value of the post-hoc permutation test for the "best" gene
     - `fq*ep`: product of `fisher_q` and `empirical_p`
     - `contrasting`: The maximum number of pairs that contrast in both gene and trait characters that can be drawn

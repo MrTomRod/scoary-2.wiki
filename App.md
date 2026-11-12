@@ -7,7 +7,7 @@ There are multiple ways of using the app:
 **a) local http server**
 
 ```shell
-python -m http.server --cgi 8080
+python3 -m http.server 8080
 ```
 
 This will start a web server to host your entire directory listing at http://localhost:8080/.

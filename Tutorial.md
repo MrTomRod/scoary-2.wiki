@@ -13,18 +13,16 @@ podman run -it -v .:/input:Z davidemms/orthofinder:2.5.4 \
 
 # Get the OrthoFinder subdir name as a variable
 ORTHOFINDER_RUN=$(basename fastas/OrthoFinder/Results_*)  # e.g Results_Jan1
-
-# create virtual environment
-python3 -m venv ./venv
-source venv/bin/activate  # command to leave the virtual env: "deactivate"
-pip install -U pip setuptools wheel
 ```
+
+The Python tools below are installed with [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Without uv, use `pip install` in a Python 3.14 virtual environment instead (see [Installation](https://github.com/MrTomRod/scoary-2/wiki/Installation)).
 
 **Optional: Create a _gene-info_ file**
 
 ```shell
-# install orthofinder-tools
-pip install orthofinder-tools
+# install orthofinder-tools (without uv: pip install orthofinder-tools)
+uv tool install orthofinder-tools
 
 annotate_orthogroups \
   --orthogroups_tsv fastas/OrthoFinder/$ORTHOFINDER_RUN/Phylogenetic_Hierarchical_Orthogroups/N0.tsv \
@@ -40,8 +38,8 @@ annotate_orthogroups \
 Option 1: Via Python
 
 ```shell
-# install Scoary2
-pip install scoary-2
+# install Scoary2 (without uv: pip install scoary-2)
+uv tool install scoary-2
 
 # run Scoary2
 scoary2 \
@@ -90,7 +88,7 @@ Potential next steps:
 
 ```shell
 # run a simple server
-python -m http.server --cgi 8080
+python3 -m http.server 8080
 # open http://0.0.0.0:8080/out/overview.html
 # open http://0.0.0.0:8080/out/trait.html?trait=REAL_TRAIT_NAME_HERE
 ```
