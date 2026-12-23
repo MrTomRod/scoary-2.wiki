@@ -82,7 +82,7 @@ The "best" gene is defined as the gene with the lowest `best_fq*ep` score.
 
 ## `overview_plot.svg`
 
-This SVG image file is made interactive in output.html. It contains:
+Static version of the plot in `overview.html`. It contains:
 
 - Left: Dendrogram of traits.
 - Middle: negative logarithms of `best_fisher_q`, `best_empirical_p` and `best_fq*ep` calculated by Scoary2.
@@ -90,7 +90,7 @@ This SVG image file is made interactive in output.html. It contains:
 
 ## `overview.html`
 
-Makes `overview_plot.svg` interactive and links traits to `traits.html`
+Interactive overview of all traits. Links traits to `trait.html`.
 
 See section [How to use the app](App)
 
@@ -114,7 +114,9 @@ This folder contains a subfolder for each trait. These subfolders contain the fo
     - `fq*ep`: product of `fisher_q` and `empirical_p`
     - `contrasting`: The maximum number of pairs that contrast in both gene and trait characters that can be drawn
       on the phylogenetic tree without intersecting lines
-    - `supporting`, `opposing`: The maximum number `contrasting` pairs that support/oppose the hypothesis
+    - `supporting`, `opposing`: The maximum number of `contrasting` pairs that support/oppose the hypothesis. Only
+      pairings that reach the maximum number of `contrasting` pairs are considered. (Scoary 1 and Scoary2 up to version
+      0.0.16 also considered other pairings, so their numbers are sometimes too high.)
     - `best`: _p_-value of picking n `supporting` pairs out of n `contrasting` pairs
     - `worst`: _p_-value of picking n `opposing` pairs out of n `contrasting` pairs
 
@@ -127,7 +129,7 @@ This folder contains a subfolder for each trait. These subfolders contain the fo
 Visualizes the data in a trait's folder and makes it interactive.
 
 Shows a phylogenetic tree of the isolates, the tables `results.tsv` and `coverage_matrix.tsv`,
-a pie chart that shows how the orthogene and the trait intersect in the dataset and
+a plot that shows how the orthogene and the trait intersect in the dataset and
 a histogram of the continuous values, colored by whether each isolates has the orthogene and the trait.
 
 See section [How to use the app](App)

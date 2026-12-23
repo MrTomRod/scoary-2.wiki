@@ -106,6 +106,9 @@ interpretable:
 
 Permutation tests are computationally intensive.
 
+The permutations are random, so the _p_-values differ slightly between runs. Use `--random-state` to get reproducible
+results.
+
 The pairwise comparisons test is arguably too conservative because it only takes into account a fraction of the
 available data. ([Maddison, 2014][maddison-2014], [Felsenstein, 1985][felsenstein-1985], [Grafen, 1996][grafen-1996])
 
